@@ -1,19 +1,6 @@
-import {
-  Tabs,
-  TabList,
-  TabTrigger,
-  TabSlot,
-  TabTriggerSlotProps,
-  TabListProps,
-} from 'expo-router/ui';
-import { SymbolView } from 'expo-symbols';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
-
-import { ExternalLink } from './external-link';
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
-
-import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Tabs, TabList, TabTrigger, TabSlot, TabTriggerSlotProps, TabListProps } from 'expo-router/ui';
+import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { Colors, MaxContentWidth, NDMA_COLORS, Spacing } from '@/constants/theme';
 
 export default function AppTabs() {
   return (
@@ -21,12 +8,10 @@ export default function AppTabs() {
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
-          </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
-          </TabTrigger>
+          <TabTrigger name="home"   href="/"        asChild><TabButton>Home</TabButton></TabTrigger>
+          <TabTrigger name="alerts" href="/alerts"  asChild><TabButton>Alerts</TabButton></TabTrigger>
+          <TabTrigger name="news"   href="/news"    asChild><TabButton>News</TabButton></TabTrigger>
+          <TabTrigger name="more"   href="/more"    asChild><TabButton>More</TabButton></TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -36,41 +21,20 @@ export default function AppTabs() {
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
-        type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
-        style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
-          {children}
-        </ThemedText>
-      </ThemedView>
+      <View style={[styles.btn, isFocused && styles.btnActive]}>
+        <Text style={[styles.btnText, isFocused && styles.btnTextActive]}>{children}</Text>
+      </View>
     </Pressable>
   );
 }
 
 export function CustomTabList(props: TabListProps) {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
-
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
-        </ThemedText>
-
+      <View style={styles.inner}>
+        <Text style={styles.brand}>NDMA</Text>
         {props.children}
-
-        <ExternalLink href="https://docs.expo.dev" asChild>
-          <Pressable style={styles.externalPressable}>
-            <ThemedText type="link">Docs</ThemedText>
-            <SymbolView
-              tintColor={colors.text}
-              name={{ ios: 'arrow.up.right.square', web: 'link' }}
-              size={12}
-            />
-          </Pressable>
-        </ExternalLink>
-      </ThemedView>
+      </View>
     </View>
   );
 }
@@ -83,33 +47,32 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    backgroundColor: NDMA_COLORS.white,
+    borderBottomWidth: 1,
+    borderBottomColor: NDMA_COLORS.border,
   },
-  innerContainer: {
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.five,
+  inner: {
+    paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.four,
     flexDirection: 'row',
     alignItems: 'center',
     flexGrow: 1,
     gap: Spacing.two,
     maxWidth: MaxContentWidth,
   },
-  brandText: {
+  brand: {
     marginRight: 'auto',
+    fontSize: 16,
+    fontWeight: '800',
+    color: NDMA_COLORS.primary,
   },
-  pressed: {
-    opacity: 0.7,
-  },
-  tabButtonView: {
+  pressed: { opacity: 0.7 },
+  btn: {
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.three,
   },
-  externalPressable: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: Spacing.one,
-    marginLeft: Spacing.three,
-  },
+  btnActive: { backgroundColor: NDMA_COLORS.backgroundLight },
+  btnText: { fontSize: 14, color: NDMA_COLORS.text.secondary, fontWeight: '500' },
+  btnTextActive: { color: NDMA_COLORS.primary, fontWeight: '700' },
 });
