@@ -17,21 +17,18 @@ const AUTO_ADVANCE_MS = 5000;
 // How long autoplay stays out of the way after the user swipes or taps.
 const RESUME_AFTER_MS = 9000;
 
-// Every banner on ndma.gov.in is a wide web hero (measured 2.82–3.05:1).
-// Showing one in a phone-shaped box with contentFit="cover" cropped away more
-// than half the picture, so the image keeps its own band at native ratio and
-// the text sits in a panel underneath.
+// Every banner on ndma.gov.in is a wide web hero (measured 2.82–3.05:1), so a
+// phone-shaped box with contentFit="cover" threw away more than half of each
+// one. The artwork instead gets its own band, sized just wider than the widest
+// banner and drawn with contentFit="contain" so nothing is ever clipped —
+// several of these are posters whose message is inside the image.
 //
-// Text is never drawn on top of the artwork: some banners are photographs
-// that need a headline, others are posters with the headline already baked in
-// (and nothing in the JSON:API distinguishes them), so an overlay would
-// double up the wording on the poster ones.
-// Slightly wider than the widest banner (3.05:1) so contentFit="contain"
-// never crops one — the heatwave posters carry their message inside the
-// artwork, so clipping an edge would cut off words.
+// For the same reason no text is drawn over the artwork: some banners are
+// plain photographs that need a headline, others already carry one, and
+// nothing in the JSON:API tells the two apart. The text sits underneath.
 const IMAGE_ASPECT = 2.78;
-// Two compact rows: [chip] one-line headline, then the buttons. Sized to the
-// content so there's no dead space under the buttons.
+// Two compact rows: [chip] one-line headline, then the buttons — sized to the
+// content so no dead space opens up below them.
 const PANEL_HEIGHT = 80;
 
 function BannerItem({

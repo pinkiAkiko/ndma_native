@@ -574,6 +574,34 @@ const styles = StyleSheet.create({
     backgroundColor: NDMA_COLORS.white,
   },
   mediaLabel: { flex: 1, fontSize: 14, fontWeight: '600', color: NDMA_COLORS.text.primary },
+  // accordion
+  accordion: {
+    borderWidth: 1,
+    borderColor: NDMA_COLORS.outlineVariant,
+    borderRadius: Radius.md,
+    marginBottom: Spacing.sm,
+    overflow: 'hidden',
+    backgroundColor: NDMA_COLORS.white,
+  },
+  accordionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    padding: Spacing.md,
+  },
+  accordionTitle: {
+    flex: 1,
+    fontWeight: '700',
+    color: NDMA_COLORS.primary,
+    lineHeight: 20,
+  },
+  accordionBody: {
+    paddingHorizontal: Spacing.md,
+    paddingBottom: Spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: NDMA_COLORS.outlineVariant,
+    paddingTop: Spacing.md,
+  },
   quote: {
     borderLeftWidth: 3,
     borderLeftColor: NDMA_COLORS.secondaryContainer,
