@@ -1,12 +1,14 @@
 import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { openBrowserAsync } from 'expo-web-browser';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ErrorView } from '@/components/common/ErrorView';
 import { Badge } from '@/components/common/Badge';
+import { HtmlContent } from '@/components/common/HtmlContent';
 import { NDMA_COLORS } from '@/constants/theme';
 import { useNewsDetail } from '@/hooks/useNews';
 import { formatDate } from '@/utils/date';
-import { stripHtml } from '@/utils/html';
 
 export default function NewsDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -53,8 +55,34 @@ export default function NewsDetailScreen() {
           </View>
         )}
 
-        {/* Body text — strips HTML for plain rendering */}
-        <Text style={styles.bodyText}>{stripHtml(article.body)}</Text>
+        {/* Body — rendered natively from Drupal's HTML */}
+        {article.body?.trim() ? (
+          <HtmlContent html={article.body} />
+        ) : (
+          !article.externalUrl && !article.attachmentUrl && (
+            <Text style={styles.bodyText}>{article.summary}</Text>
+          )
+        )}
+
+        {/* What's New items usually carry a press release link and/or a PDF
+            instead of body text. */}
+        {article.externalUrl && (
+          <TouchableOpacity
+            style={styles.linkBtn}
+            onPress={() => openBrowserAsync(article.externalUrl!)}>
+            <Ionicons name="open-outline" size={18} color={NDMA_COLORS.white} />
+            <Text style={styles.linkBtnText}>Read the full release</Text>
+          </TouchableOpacity>
+        )}
+
+        {article.attachmentUrl && (
+          <TouchableOpacity
+            style={styles.attachBtn}
+            onPress={() => openBrowserAsync(article.attachmentUrl!)}>
+            <Ionicons name="document-text-outline" size={18} color={NDMA_COLORS.primary} />
+            <Text style={styles.attachBtnText}>Open attached document</Text>
+          </TouchableOpacity>
+        )}
 
         {/* Share */}
         <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
@@ -89,6 +117,29 @@ const styles = StyleSheet.create({
   },
   tagText: { fontSize: 12, color: NDMA_COLORS.secondary },
   bodyText: { fontSize: 16, color: NDMA_COLORS.text.primary, lineHeight: 26, marginBottom: 24 },
+  linkBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: NDMA_COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 13,
+    marginBottom: 12,
+  },
+  linkBtnText: { color: NDMA_COLORS.white, fontWeight: '700', fontSize: 15 },
+  attachBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderWidth: 1.5,
+    borderColor: NDMA_COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 12,
+    marginBottom: 12,
+  },
+  attachBtnText: { color: NDMA_COLORS.primary, fontWeight: '600', fontSize: 15 },
   shareBtn: {
     borderWidth: 1.5,
     borderColor: NDMA_COLORS.secondary,

@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Dimensions, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { NDMA_COLORS } from '@/constants/theme';
 import { useAppSettings } from '@/context/SettingsContext';
+import { useContactPage } from '@/hooks/usePageContent';
+import { submitContactMessage } from '@/services/api/contactService';
+import { HtmlContent } from '@/components/common/HtmlContent';
+
+// Screen padding is 20 and the info card adds 18 on each side.
+const CONTENT_WIDTH = Dimensions.get('window').width - (20 + 18) * 2;
 
 export default function ContactScreen() {
   const { t } = useAppSettings();
+  const { page: contactPage } = useContactPage();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -18,11 +25,15 @@ export default function ContactScreen() {
     }
 
     setSubmitting(true);
-    // TODO: call apiPost(API_CONFIG.ENDPOINTS.CONTACT_SUBMIT, { name, email, subject, message })
-    await new Promise(r => setTimeout(r, 1000));
-    setSubmitting(false);
-    Alert.alert('Sent', t.contact.successMsg);
-    setName(''); setEmail(''); setSubject(''); setMessage('');
+    try {
+      await submitContactMessage({ name, email, subject, message });
+      Alert.alert('Sent', t.contact.successMsg);
+      setName(''); setEmail(''); setSubject(''); setMessage('');
+    } catch (err) {
+      Alert.alert('Failed to send', err instanceof Error ? err.message : 'Please try again later.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -31,16 +42,14 @@ export default function ContactScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
-        {/* NDMA contact info */}
+        {/* NDMA contact info — pulled from the real "Contact Us" page on ndma.gov.in */}
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>{t.contact.address}</Text>
-          <Text style={styles.infoText}>
-            NDMA Bhawan, A-1, Safdarjung Enclave{'\n'}New Delhi — 110029
-          </Text>
-          <Text style={styles.infoTitle}>{t.contact.phone}</Text>
-          <Text style={styles.infoText}>+91-11-26701700</Text>
-          <Text style={styles.infoTitle}>{t.contact.email}</Text>
-          <Text style={styles.infoText}>info@ndma.gov.in</Text>
+          {contactPage ? (
+            <HtmlContent html={contactPage.body} contentWidth={CONTENT_WIDTH} tone="onDark" />
+          ) : (
+            <Text style={styles.infoText}>Loading…</Text>
+          )}
         </View>
 
         {/* Contact form */}

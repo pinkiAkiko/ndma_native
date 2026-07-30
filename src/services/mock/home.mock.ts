@@ -7,7 +7,6 @@ export const MOCK_BANNERS: BannerSlide[] = [
     title: 'National Disaster Management Authority',
     subtitle: 'Preparing India for a Safer Tomorrow',
     imageUrl: null,
-    linkUrl: null,
     backgroundColor: NDMA_COLORS.primary,
   },
   {
@@ -15,7 +14,6 @@ export const MOCK_BANNERS: BannerSlide[] = [
     title: 'Aapda Mitra Programme',
     subtitle: 'Training 1 Lakh Community Volunteers for Disaster Response',
     imageUrl: null,
-    linkUrl: null,
     backgroundColor: NDMA_COLORS.secondary,
   },
   {
@@ -23,7 +21,6 @@ export const MOCK_BANNERS: BannerSlide[] = [
     title: 'Sendai Framework',
     subtitle: "India's Commitment to Global Disaster Risk Reduction 2015–2030",
     imageUrl: null,
-    linkUrl: null,
     backgroundColor: NDMA_COLORS.teal,
   },
   {
@@ -31,7 +28,6 @@ export const MOCK_BANNERS: BannerSlide[] = [
     title: 'Coalition for Disaster Resilient Infrastructure',
     subtitle: 'Building Resilient Infrastructure to Withstand Natural Disasters',
     imageUrl: null,
-    linkUrl: null,
     backgroundColor: '#1a5276',
   },
 ];

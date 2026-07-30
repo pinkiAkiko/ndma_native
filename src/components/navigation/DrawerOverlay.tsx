@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { NDMA_COLORS } from '@/constants/theme';
 import { DRAWER_WIDTH, useDrawer } from '@/context/DrawerContext';
 import { useAppSettings } from '@/context/SettingsContext';
+import { isInAppPath, normalizePath } from '@/services/api/pagesService';
 import { MAIN_NAV } from '@/constants/navigation';
 import type { NavChild, NavLeaf, NavSubGroup, NavTopItem } from '@/constants/navigation';
 
@@ -40,10 +41,23 @@ function LeafItem({
   depth?: number;
   onClose: () => void;
 }) {
+  // NDMA page links render natively via the /page viewer. Only PDFs, file
+  // downloads and other domains still hand off to the browser.
+  const rendersInApp = !item.appRoute && isInAppPath(item.href);
+
   const handle = () => {
     onClose();
     if (item.appRoute) {
       setTimeout(() => router.push(item.appRoute as never), 200);
+    } else if (rendersInApp) {
+      setTimeout(
+        () =>
+          router.push({
+            pathname: '/page',
+            params: { path: normalizePath(item.href), title: item.label },
+          }),
+        200,
+      );
     } else {
       openBrowserAsync(item.href);
     }
@@ -61,7 +75,11 @@ function LeafItem({
       {item.appRoute ? (
         <View style={styles.appPill}><Text style={styles.appPillText}>app</Text></View>
       ) : (
-        <Ionicons name={item.external ? 'open-outline' : 'chevron-forward'} size={13} color={NDMA_COLORS.text.muted} />
+        <Ionicons
+          name={rendersInApp ? 'chevron-forward' : 'open-outline'}
+          size={13}
+          color={NDMA_COLORS.text.muted}
+        />
       )}
     </TouchableOpacity>
   );
@@ -109,7 +127,12 @@ function TopItem({ item, onClose }: { item: NavTopItem; onClose: () => void }) {
       onClose();
       setTimeout(() => {
         if (item.appRoute) router.push(item.appRoute as never);
-        else if (item.href) openBrowserAsync(item.href);
+        else if (item.href && isInAppPath(item.href)) {
+          router.push({
+            pathname: '/page',
+            params: { path: normalizePath(item.href), title: item.label },
+          });
+        } else if (item.href) openBrowserAsync(item.href);
       }, 200);
     } else {
       setOpen(v => !v);

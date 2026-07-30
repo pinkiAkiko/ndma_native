@@ -10,13 +10,9 @@ function VideoCard({ item }: { item: VideoItem }) {
       onPress={() => openBrowserAsync(item.videoUrl)}>
       <View style={styles.thumb}>
         <Text style={styles.playIcon}>▶</Text>
-        <View style={styles.durationBadge}>
-          <Text style={styles.durationText}>{item.duration}</Text>
-        </View>
       </View>
       <View style={styles.info}>
         <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
-        {item.views && <Text style={styles.views}>{item.views} views</Text>}
       </View>
     </TouchableOpacity>
   );
@@ -58,17 +54,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   playIcon: { color: NDMA_COLORS.white, fontSize: 36 },
-  durationBadge: {
-    position: 'absolute',
-    bottom: 8,
-    right: 8,
-    backgroundColor: 'rgba(0,0,0,0.75)',
-    borderRadius: 4,
-    paddingHorizontal: 5,
-    paddingVertical: 2,
-  },
-  durationText: { color: NDMA_COLORS.white, fontSize: 11, fontWeight: '600' },
   info: { padding: 10 },
   title: { fontSize: 13, color: NDMA_COLORS.text.primary, lineHeight: 18, fontWeight: '500' },
-  views: { fontSize: 11, color: NDMA_COLORS.text.muted, marginTop: 4 },
 });

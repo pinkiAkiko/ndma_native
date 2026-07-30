@@ -44,14 +44,25 @@ export async function apiGet<T>(
   }
 }
 
+// JSON:API write operations (POST/PATCH/DELETE) require a CSRF token —
+// Drupal issues a fresh one per request via a plain-text GET endpoint.
+async function fetchCsrfToken(): Promise<string> {
+  const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CSRF_TOKEN}`);
+  if (!response.ok) {
+    throw new ApiError(response.status, `Failed to fetch CSRF token: HTTP ${response.status}`);
+  }
+  return (await response.text()).trim();
+}
+
 export async function apiPost<T>(endpoint: string, body: unknown): Promise<T> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
 
   try {
+    const csrfToken = await fetchCsrfToken();
     const response = await fetch(`${API_CONFIG.BASE_URL}${endpoint}`, {
       method: 'POST',
-      headers: { ...API_CONFIG.DRUPAL_JSONAPI_HEADERS },
+      headers: { ...API_CONFIG.DRUPAL_JSONAPI_HEADERS, 'X-CSRF-Token': csrfToken },
       body: JSON.stringify(body),
       signal: controller.signal,
     });

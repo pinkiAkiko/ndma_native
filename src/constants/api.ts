@@ -36,6 +36,10 @@ export const API_CONFIG = {
     // Blocks
     BLOCKS:         '/jsonapi/block_content/basic',
 
+    // Contact form (Drupal core Contact module, machine name "feedback")
+    CONTACT_SUBMIT: '/jsonapi/contact_message/feedback',
+    CSRF_TOKEN:     '/session/token',
+
     // External RSS (always live — not behind the mock flag)
     ALERTS_RSS:     'https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml',
   },

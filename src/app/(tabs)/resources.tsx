@@ -28,12 +28,19 @@ const FILE_ICONS: Record<string, string> = {
 };
 
 function ResourceRow({ item }: { item: Resource }) {
-  const { t } = useAppSettings();
+  // Drupal pages render natively; only real file downloads leave the app.
+  const open = () => {
+    if (item.pagePath) {
+      router.push({ pathname: '/page', params: { path: item.pagePath, title: item.title } });
+    } else if (item.fileUrl) {
+      openBrowserAsync(item.fileUrl);
+    } else {
+      router.push(`/resources/${item.id}` as never);
+    }
+  };
+
   return (
-    <TouchableOpacity
-      style={styles.row}
-      onPress={() => item.fileUrl ? openBrowserAsync(item.fileUrl) : router.push(`/resources/${item.id}` as never)}
-      activeOpacity={0.7}>
+    <TouchableOpacity style={styles.row} onPress={open} activeOpacity={0.7}>
       <View style={styles.rowIcon}>
         <Ionicons
           name={(FILE_ICONS[item.type] ?? 'document-outline') as any}
@@ -49,11 +56,13 @@ function ResourceRow({ item }: { item: Resource }) {
           {item.fileSize && <Text style={styles.rowSize}>{item.fileSize}</Text>}
         </View>
       </View>
-      {item.fileUrl && (
-        <View style={styles.downloadBtn}>
-          <Ionicons name="download-outline" size={16} color={NDMA_COLORS.primary} />
-        </View>
-      )}
+      <View style={styles.downloadBtn}>
+        <Ionicons
+          name={item.fileUrl ? 'download-outline' : 'chevron-forward'}
+          size={16}
+          color={NDMA_COLORS.primary}
+        />
+      </View>
     </TouchableOpacity>
   );
 }

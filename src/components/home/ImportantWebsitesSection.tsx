@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image } from 'expo-image';
 import { openBrowserAsync } from 'expo-web-browser';
 import { NDMA_COLORS } from '@/constants/theme';
 import type { ImportantWebsite } from '@/types/resources';
@@ -47,14 +48,23 @@ export function ImportantWebsitesSection({ websites }: ImportantWebsitesSectionP
               style={styles.item}
               onPress={() => openBrowserAsync(site.url)}
               activeOpacity={0.75}>
-              {/* Seal-style circular logo */}
+              {/* Real logo from Drupal when available, else a text seal */}
               <View style={[styles.card, { borderColor: NDMA_COLORS.outlineVariant }]}>
                 <View style={[styles.seal, { borderColor: s.ring, backgroundColor: s.bg }]}>
                   {/* Outer decorative ring */}
                   <View style={[styles.sealRing, { borderColor: s.ring + '40' }]} />
-                  {parts.map((part, i) => (
-                    <Text key={i} style={[styles.sealText, { color: s.text }]}>{part}</Text>
-                  ))}
+                  {site.logoUrl ? (
+                    <Image
+                      source={{ uri: site.logoUrl }}
+                      style={styles.logo}
+                      contentFit="contain"
+                      transition={150}
+                    />
+                  ) : (
+                    parts.map((part, i) => (
+                      <Text key={i} style={[styles.sealText, { color: s.text }]}>{part}</Text>
+                    ))
+                  )}
                 </View>
               </View>
               <Text style={styles.siteName} numberOfLines={1}>{site.name}</Text>
@@ -121,6 +131,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
   },
+  // Inset so the round logo sits inside the decorative ring.
+  logo: { width: 40, height: 40, borderRadius: 20 },
   sealRing: {
     position: 'absolute',
     width: 50,

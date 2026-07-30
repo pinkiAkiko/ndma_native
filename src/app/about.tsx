@@ -1,6 +1,12 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NDMA_COLORS } from '@/constants/theme';
 import { useAppSettings } from '@/context/SettingsContext';
+import { useAboutPage, useContactPage } from '@/hooks/usePageContent';
+import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { HtmlContent } from '@/components/common/HtmlContent';
+
+// Cards are inset 16px each side and padded 18px each side.
+const CONTENT_WIDTH = Dimensions.get('window').width - (16 + 18) * 2;
 
 interface InfoCardProps {
   title: string;
@@ -19,6 +25,10 @@ function InfoCard({ title, body, color }: InfoCardProps) {
 
 export default function AboutScreen() {
   const { t } = useAppSettings();
+  const { page: aboutPage, isLoading: aboutLoading } = useAboutPage();
+  const { page: contactPage, isLoading: contactLoading } = useContactPage();
+
+  if (aboutLoading || contactLoading) return <LoadingSpinner fullScreen />;
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
@@ -35,24 +45,29 @@ export default function AboutScreen() {
         <Text style={styles.orgSub}>{t.app.ministry}, {t.app.government}</Text>
       </View>
 
-      {/* Vision / Mission / Mandate */}
+      {/* Vision / Mission */}
       <InfoCard title={t.about.vision}  body={t.about.visionText}  color={NDMA_COLORS.secondary} />
       <InfoCard title={t.about.mission} body={t.about.missionText} color={NDMA_COLORS.teal} />
-      <InfoCard title={t.about.mandate} body="NDMA is the apex body for disaster management in India, established under the Disaster Management Act, 2005. It is chaired by the Prime Minister of India." color={NDMA_COLORS.primary} />
 
-      {/* Address */}
+      {/* Mandate — the real "Introduction" page (node/2) on ndma.gov.in,
+          rendered as rich content rather than flattened to plain text. */}
+      <View style={[styles.card, { borderLeftColor: NDMA_COLORS.primary }]}>
+        <Text style={[styles.cardTitle, { color: NDMA_COLORS.primary }]}>{t.about.mandate}</Text>
+        {aboutPage ? (
+          <HtmlContent html={aboutPage.body} contentWidth={CONTENT_WIDTH} />
+        ) : (
+          <Text style={styles.cardBody}>Content unavailable — check your connection.</Text>
+        )}
+      </View>
+
+      {/* Address — pulled from the real "Contact Us" page on ndma.gov.in */}
       <View style={styles.addressCard}>
         <Text style={styles.addressTitle}>Address</Text>
-        <Text style={styles.addressText}>
-          NDMA Bhawan, A-1, Safdarjung Enclave{'\n'}
-          New Delhi — 110029{'\n'}
-          India
-        </Text>
-        <Text style={styles.addressText}>
-          📞  +91-11-26701700{'\n'}
-          📠  +91-11-26701729{'\n'}
-          ✉️  info@ndma.gov.in
-        </Text>
+        {contactPage ? (
+          <HtmlContent html={contactPage.body} contentWidth={CONTENT_WIDTH} />
+        ) : (
+          <Text style={styles.addressText}>Content unavailable — check your connection.</Text>
+        )}
       </View>
     </ScrollView>
   );

@@ -1,4 +1,34 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(grep -v \"^#\\\\|^\\\\s*\\\\*\\\\|^\\\\s*//\")",
+      "Bash(grep -v \"^$\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost/NDMA/)",
+      "Bash(curl -s -m 5 http://localhost/NDMA/jsonapi)",
+      "Bash(curl -v -m 5 http://localhost/)",
+      "PowerShell(Get-Process | Where-Object { $_.ProcessName -match 'httpd|apache|mysqld' } | Select-Object ProcessName, Id)",
+      "Bash(curl -s -m 8 -o /dev/null -w \"http_code=%{http_code}\\\\n\" http://localhost/NDMA/)",
+      "Bash(curl -s -m 8 -H \"Accept: application/vnd.api+json\" http://localhost/NDMA/jsonapi)",
+      "PowerShell(Get-Process | Where-Object { $_.ProcessName -match 'httpd|apache|mysqld' } | Select-Object ProcessName, Id; Write-Output \"---\"; Get-NetTCPConnection -LocalPort 80,443,3306 -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,State,OwningProcess)",
+      "Bash(netstat -ano)",
+      "Bash(curl -v -m 8 http://localhost/)",
+      "Bash(curl -sv -m 8 http://localhost/NDMA/)",
+      "Bash(curl -s -m 10 -H \"Accept: application/vnd.api+json\" http://localhost/NDMA/jsonapi)",
+      "Bash(curl -s -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/article?page[limit]=1\")",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(/c/xampp/mysql/bin/mysql.exe -u root ndma -e \"SELECT type, status, COUNT\\(*\\) as cnt FROM node_field_data GROUP BY type, status ORDER BY type;\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/what_s_new?filter[status]=1&page[limit]=1\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/banner?filter[status]=1&page[limit]=1&include=field_banner_image,field_banner_image.field_media_image\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/media/image?page[limit]=1\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/banner?filter[status]=1&page[limit]=1&include=field_banner_image\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/do_s_and_don_ts?filter[status]=1&page[limit]=1\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/vidoe_ndma?filter[status]=1&page[limit]=1\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/node/job?filter[status]=1&page[limit]=1\")",
+      "Bash(curl -sg -m 10 -H \"Accept: application/vnd.api+json\" \"http://localhost/NDMA/jsonapi/taxonomy_term/jobs?page[limit]=2\")",
+      "Bash(/c/xampp/mysql/bin/mysql.exe -u root ndma -e \"SELECT n.nid, nfd.title, pa.alias FROM node_field_data nfd JOIN node n ON n.nid=nfd.nid LEFT JOIN path_alias pa ON pa.path = CONCAT\\('/node/', n.nid\\) WHERE nfd.type='page' AND nfd.status=1 AND \\(nfd.title LIKE '%About%' OR nfd.title LIKE '%Contact%' OR nfd.title LIKE '%Mandate%' OR nfd.title LIKE '%Vision%' OR nfd.title LIKE '%Mission%' OR nfd.title LIKE '%PM Message%' OR nfd.title LIKE '%Prime Minister%'\\);\")"
+    ]
+  },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
   }

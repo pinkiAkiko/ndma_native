@@ -15,14 +15,18 @@ interface Category {
   color: string;
   route?: string;
   url?: string;
+  /** Drupal awareness page, rendered in-app by the /page viewer. */
+  pagePath?: string;
 }
 
+// The hazard tiles open NDMA's real awareness pages (aliases confirmed
+// against the live JSON:API page index) rather than a static local screen.
 const CATEGORIES: Category[] = [
-  { id: 'earthquake', label: 'Earthquake',  icon: 'layers-outline',           bg: '#FFF3E0', color: '#E65100', route: '/disasters?type=natural' },
-  { id: 'flood',      label: 'Flood',        icon: 'water-outline',            bg: '#E3F2FD', color: '#1565C0', route: '/disasters?type=natural' },
-  { id: 'cyclone',    label: 'Cyclone',      icon: 'refresh-circle-outline',   bg: '#E8EAF6', color: '#3949AB', route: '/disasters?type=natural' },
-  { id: 'heatwave',   label: 'Heat Wave',    icon: 'sunny-outline',            bg: '#FBE9E7', color: '#BF360C', route: '/disasters?type=natural' },
-  { id: 'landslide',  label: 'Landslide',    icon: 'alert-circle-outline',     bg: '#F3E5F5', color: '#6A1B9A', route: '/disasters?type=natural' },
+  { id: 'earthquake', label: 'Earthquake',  icon: 'layers-outline',           bg: '#FFF3E0', color: '#E65100', pagePath: '/earthquake' },
+  { id: 'flood',      label: 'Flood',        icon: 'water-outline',            bg: '#E3F2FD', color: '#1565C0', pagePath: '/flood' },
+  { id: 'cyclone',    label: 'Cyclone',      icon: 'refresh-circle-outline',   bg: '#E8EAF6', color: '#3949AB', pagePath: '/cyclone-0' },
+  { id: 'heatwave',   label: 'Heat Wave',    icon: 'sunny-outline',            bg: '#FBE9E7', color: '#BF360C', pagePath: '/heatwave' },
+  { id: 'landslide',  label: 'Landslide',    icon: 'alert-circle-outline',     bg: '#F3E5F5', color: '#6A1B9A', pagePath: '/landslide-0' },
   { id: 'manmade',    label: 'Man-made',     icon: 'construct-outline',        bg: '#FCE4EC', color: '#880E4F', route: '/disasters?type=manmade' },
   { id: 'ndrf',       label: 'NDRF',         icon: 'shield-checkmark-outline', bg: '#E0F7FA', color: '#006064', url:  'http://www.ndrf.gov.in/' },
   { id: 'more',       label: 'More',         icon: 'grid-outline',             bg: '#ECEFF1', color: '#455A64', route: '/disasters' },
@@ -30,7 +34,9 @@ const CATEGORIES: Category[] = [
 
 function CategoryItem({ item }: { item: Category }) {
   const handlePress = () => {
-    if (item.url) openBrowserAsync(item.url);
+    if (item.pagePath) {
+      router.push({ pathname: '/page', params: { path: item.pagePath, title: item.label } });
+    } else if (item.url) openBrowserAsync(item.url);
     else if (item.route) router.push(item.route as never);
   };
 

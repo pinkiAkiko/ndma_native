@@ -21,13 +21,9 @@ export default function VideosScreen() {
             onPress={() => openBrowserAsync(item.videoUrl)}>
             <View style={styles.thumb}>
               <Text style={styles.playIcon}>▶</Text>
-              <View style={styles.durationBadge}>
-                <Text style={styles.durationText}>{item.duration}</Text>
-              </View>
             </View>
             <View style={styles.body}>
               <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
-              {item.views && <Text style={styles.views}>{item.views} views</Text>}
             </View>
           </TouchableOpacity>
         )}
@@ -67,19 +63,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   playIcon: { color: NDMA_COLORS.white, fontSize: 52 },
-  durationBadge: {
-    position: 'absolute',
-    bottom: 10,
-    right: 10,
-    backgroundColor: 'rgba(0,0,0,0.75)',
-    borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-  },
-  durationText: { color: NDMA_COLORS.white, fontSize: 12, fontWeight: '600' },
   body: { padding: 14 },
   title: { fontSize: 15, fontWeight: '600', color: NDMA_COLORS.text.primary, lineHeight: 21 },
-  views: { fontSize: 12, color: NDMA_COLORS.text.muted, marginTop: 6 },
   youtubeBtn: {
     backgroundColor: '#FF0000',
     borderRadius: 10,

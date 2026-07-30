@@ -25,7 +25,7 @@ function GuidelineCard({ item }: { item: DosDontsItem }) {
         <Ionicons name={style.icon} size={22} color={style.color} />
       </View>
       <Text style={styles.cardTitle}>{item.title}</Text>
-      <Text style={styles.cardTip} numberOfLines={2}>{item.dos[0]}</Text>
+      <Text style={styles.cardTip} numberOfLines={2}>{item.tips[0]}</Text>
     </TouchableOpacity>
   );
 }

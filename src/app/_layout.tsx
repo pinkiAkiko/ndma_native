@@ -45,6 +45,8 @@ export default function RootLayout() {
               <Stack.Screen name="contact"         options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Contact Us' }} />
               <Stack.Screen name="settings"        options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Settings' }} />
               <Stack.Screen name="search"          options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Search' }} />
+              {/* Generic Drupal page viewer — every site nav link renders here */}
+              <Stack.Screen name="page"            options={{ ...HEADER_OPTIONS, headerShown: true, title: 'NDMA' }} />
             </Stack>
 
             <DrawerOverlay />

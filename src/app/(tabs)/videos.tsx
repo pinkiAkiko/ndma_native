@@ -40,18 +40,9 @@ export default function VideosTab() {
               <View style={styles.playCircle}>
                 <Ionicons name="play" size={22} color={NDMA_COLORS.white} />
               </View>
-              <View style={styles.durationBadge}>
-                <Text style={styles.durationText}>{item.duration}</Text>
-              </View>
             </View>
             <View style={styles.info}>
               <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
-              {item.views && (
-                <View style={styles.viewsRow}>
-                  <Ionicons name="eye-outline" size={11} color={NDMA_COLORS.onSurfaceVariant} />
-                  <Text style={styles.views}>{item.views}</Text>
-                </View>
-              )}
             </View>
           </TouchableOpacity>
         )}
@@ -105,16 +96,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.20)',
     justifyContent: 'center', alignItems: 'center',
   },
-  durationBadge: {
-    position: 'absolute', bottom: 7, right: 7,
-    backgroundColor: 'rgba(0,0,0,0.65)',
-    borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2,
-  },
-  durationText: { color: NDMA_COLORS.white, fontSize: 10, fontWeight: '600' },
   info: { padding: 10, gap: 4 },
   cardTitle: { fontSize: 12, fontWeight: '600', color: NDMA_COLORS.onSurface, lineHeight: 16 },
-  viewsRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  views: { fontSize: 10, color: NDMA_COLORS.onSurfaceVariant },
   youtubeBtn: {
     flexDirection: 'row',
     alignItems: 'center',

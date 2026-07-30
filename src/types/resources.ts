@@ -14,6 +14,8 @@ export interface Resource {
   fileSize?: string;
   createdAt: string;
   language: Language;
+  /** Set when the resource is a Drupal page the app renders natively via /page. */
+  pagePath?: string | null;
 }
 
 export type DisasterSlug = 'natural' | 'manmade' | 'sdmas' | 'global';
@@ -28,12 +30,13 @@ export interface DisasterType {
   accentColor: string;
 }
 
+// The real Drupal content (a single linked page body per hazard) is one
+// combined list of safety tips — it isn't split into separate Do's/Don'ts.
 export interface DosDontsItem {
   id: string;
   title: string;
   imageUrl: string | null;
-  dos: string[];
-  donts: string[];
+  tips: string[];
 }
 
 export interface ActivityItem {
@@ -44,13 +47,12 @@ export interface ActivityItem {
   category?: string;
 }
 
+// node--vidoe_ndma has no duration/views-count field.
 export interface VideoItem {
   id: string;
   title: string;
   thumbnailUrl: string | null;
   videoUrl: string;
-  duration: string;
-  views?: string;
 }
 
 export interface ImportantWebsite {
