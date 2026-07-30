@@ -11,6 +11,8 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "in.gov.ndma.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/ndma-logo.png",
         "backgroundColor": "#002f5c"
@@ -26,13 +28,21 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#002f5c"
+          "backgroundColor": "#002f5c",
+          "image": "./assets/images/ndma-logo.png",
+          "imageWidth": 180
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "eee16401-a906-497c-a88b-b1b3db92af64"
+      }
     }
   }
 }
